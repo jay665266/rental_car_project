@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Booking</title>
+    <link rel="stylesheet" href="stylebook.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Book a Car for Rental</h2>
+        <form id="bookingForm">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="Enter 10-digit number">
+
+            <label for="car">Select Car:</label>
+            <select id="car" name="car" required>
+                <option value="">-- Choose a Car --</option>
+                <option value="sedan">Mahindra</option>
+                <option value="suv">Tata</option>
+                <option value="hatchback">Hyundi</option>
+                <option value="luxury">Maruti</option>
+            </select>
+
+            <label for="pickup_date">Pickup Date & Time:</label>
+            <input type="datetime-local" id="pickup_date" name="pickup_date" required>
+
+            <label for="return_date">Return Date & Time:</label>
+            <input type="datetime-local" id="return_date" name="return_date" required>
+
+            <label for="location">Pickup Location:</label>
+            <input type="text" id="location" name="location" required>
+
+            <button type="submit">Book Now</button>
+<button><a href="bill.html">Bill</a></button>
+<a href="index.html" class="back-button">← Back</a>
+
+        </form>
+        <p id="responseMessage"></p>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $("#bookingForm").submit(function(event){
+                event.preventDefault();
+                $.ajax({
+                    type: "POST",
+                    url: "bookcar.php",
+                    data: $(this).serialize(),
+                    success: function(response){
+                        $("#responseMessage").html(response);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

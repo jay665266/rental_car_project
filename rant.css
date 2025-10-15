@@ -1,0 +1,81 @@
+.container {
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #a89b9b;
+    border-radius: 5px;
+}
+
+.tab.active {
+    background-color: #eb4444;
+    color: rgb(23, 19, 19);
+}
+
+.cars-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cars {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cars.active {
+    display: flex;
+}
+
+.car {
+    width: 250px; /* Reduce box width */
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.car img {
+    width: 100%; /* Make images fit the box */
+    height: 130px; /* Reduce image height */
+    object-fit: cover; /* Ensure images scale properly */
+    border-radius: 5px;
+}
+
+.car h3 {
+    font-size: 18
+
+.rent-now {
+    background: #ff9800;
+    color: red;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.rent-now:hover {
+    background: #232121;
+}
+

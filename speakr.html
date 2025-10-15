@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f9f9f9, #e9ecef);
+            color: #333;
+        }
+
+        /* Back Button Style */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #007bff; /* Blue background */
+            color: white;
+            font-size: 16px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Focus effect */
+        .back-button:focus {
+            outline: none;
+        }
+
+        /* Active effect */
+        .back-button:active {
+            background-color: #004085;
+            transform: translateY(2px);
+        }
+
+        .scanner-container {
+            margin-top: 50px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .instructions {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        input {
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 1em;
+            width: 60%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .thank-you-message {
+            display: none;
+            font-size: 1.2em;
+            color: green;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .supported-payments {
+            font-size: 1em;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .supported-payments strong {
+            color: #333;
+        }
+    </style>
+    <script>
+        function generatePaymentQR(amount) {
+            const upiId = "7083665241@okbizaxis";
+            const shopName = "Rental Car Service";
+            const currency = "INR";
+
+            const qrData = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(shopName)}&am=${amount}&cu=${currency}`;
+            const qrImage = document.getElementById('payment-qr');
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(qrData)}`;
+        }
+
+        function showThankYouMessage() {
+            const thankYouMessage = document.getElementById('thank-you-message');
+            thankYouMessage.style.display = 'block';
+        }
+
+        window.onload = () => {
+            const defaultAmount = 0; // Default amount set to 0 for flexibility
+            generatePaymentQR(defaultAmount);
+
+            const amountInput = document.getElementById('amount-input');
+            amountInput.addEventListener('input', (event) => {
+                const amount = event.target.value;
+                generatePaymentQR(amount);
+            });
+
+            const qrImage = document.getElementById('payment-qr');
+            qrImage.addEventListener('click', () => {
+                setTimeout(showThankYouMessage, 3000); // Simulate payment completion after 3 seconds
+            });
+        };
+    </script>
+</head>
+<body>
+    <!-- Back Button, now linking to bill.html -->
+    <button class="back-button" onclick="window.location.href='bill.html'">Back</button>
+    
+    <h1>Scan to Pay</h1>
+    <div class="scanner-container">
+        <p class="instructions">Enter the amount and scan the QR code below to make a payment:</p>
+        <input id="amount-input" type="number" placeholder="Enter amount" step="0.01" min="0">
+        <img id="payment-qr" src="" alt="Payment QR Code">
+        <p class="supported-payments">Supported Payments: <strong>Google Pay</strong>, <strong>PhonePe</strong>, <strong>Paytm</strong></p>
+        <p class="thank-you-message" id="thank-you-message">Thank you for your payment!</p>
+    </div>
+</body>
+</html>

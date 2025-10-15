@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<ul>
+<li><a href="shop.html">BACK</a></li>
+</ul>
+</li>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title></title>
+</head>
+<link rel="stylesheet" href="bir.css">
+<body>
+  
+        
+ <center>   <img src="thar.jpg" width="450px" hight="350px"></center>
+        <h2><center><u>THAR</u></center></h2>
+        <h3><p></p></h3>
+<center><h2>Scorpio N VARIANTS PRICE LIST</h2>
+<table border="2">
+<tr>
+<th>Variants</th>
+<th>On Road Price</th>
+</tr>
+<tr>
+<td>Scorpio N
+top petrol Z2L </td>
+<td>RS.13.26 Lakh</td></tr>
+<tr>
+<td>Scorpio N
+Top prtrol Z6 Diesel
+</td>
+<td>RS.16.30 Lakh</td>
+</tr>
+<tr>
+<td>Scorpio N
+TOP Disel Z8L 4WD</td>
+<td>RS.24.54 Lakh</td>
+</tr>
+<tr>
+<td>Scorpio N
+TOP Disel Automatic Z8L 4WD</td>
+<td>RS.24.54 Lakh</td>
+</tr>
+</table>
+</center>
+
+
+
+    </div>
+</body>
+</html>

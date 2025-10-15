@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Car Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .invoice {
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        .invoice-header h2 {
+            margin: 0;
+        }
+        .user-input {
+            margin: 20px 0;
+        }
+        .user-input label {
+            margin: 5px 0;
+            display: block;
+        }
+        .invoice-total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .total-box {
+            background: #0a3d62;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .approval-section, .payment-section {
+            margin-top: 20px;
+        }
+        .operator-details {
+            margin-top: 20px;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .upi-button {
+            background: #25d366;
+        }
+        .upi-button:hover {
+            background: #1da851;
+        }
+    </style>
+    <script>
+        function calculateTotal() {
+            let days = parseFloat(document.getElementById('rentalValue').value) || 0;
+            let pricePerDay = parseFloat(document.getElementById('rentalPrice').value) || 0;
+            let total = pricePerDay * days;
+
+            document.getElementById('totalAmount').innerText = `₹${total.toFixed(2)}`;
+            document.getElementById('grandTotal').innerText = `₹${total.toFixed(2)}`;
+            document.getElementById('upiLink').href = `upi://pay?pa=9130116652@ibl&pn=Rental Car Service&mc=1234&mode=02&purpose=00&am=${total.toFixed(2)}`;
+        }
+
+        function printInvoice() {
+            let paymentMethod = document.getElementById('paymentMethod').value;
+            document.getElementById('selectedPaymentMethod').innerText = paymentMethod;
+            window.print();
+        }
+    </script>
+</head>
+<body>
+    <div class="invoice">
+        <div class="invoice-header">
+            <h2>Rentify</h2>
+            <h2>INVOICE</h2>
+        </div>
+        
+        <div class="user-input">
+            <label>Customer Name: <input type="text" id="customerName"></label>
+            <label>Email Address: <input type="email" id="email"></label>
+            <label>Phone Number: <input type="tel" id="phone"></label>
+            <label>Date & Time: <input type="datetime-local" id="dateTime"></label>
+            
+            <label>Number of Days: <input type="number" id="rentalValue" oninput="calculateTotal()"></label>
+            <label>Car Model: <input type="text" id="carModel"></label>
+            <label>Rental Price per Day (₹): <input type="number" id="rentalPrice" oninput="calculateTotal()"></label>
+        </div>
+        
+        <div class="invoice-total">
+            <p><strong>Total Rental Cost:</strong> <span id="totalAmount">₹0.00</span></p>
+        </div>
+        
+        <div class="total-box">
+            <strong>Total:</strong> <span id="grandTotal">₹0.00</span>
+        </div>
+        
+        <div class="operator-details">
+            <p><strong>Operator:</strong> <input type="text" id="operator"></p>
+        </div>
+        
+        <div class="approval-section">
+            <label><input type="checkbox" id="customerApproved"> Customer Approved</label>
+        </div>
+
+        <div class="payment-section">
+            <label>Payment Method: 
+                <select id="paymentMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </label>
+        </div>
+
+        <!-- UPI Payment Button -->
+        <a  href="speakr.html">
+            <button class="upi-button">Pay via UPI</button>
+        </a>
+
+        <button onclick="printInvoice()">Print Invoice</button>
+        <a href="index.html" class="back-button">← Back</a>
+    </div>
+</body>
+</html>
