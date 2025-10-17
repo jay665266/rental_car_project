@@ -204,6 +204,19 @@ li a:hover
 {
     background: #d40219;
 }
+.button-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+.button-link:hover {
+    background-color: #0056b3;
+}
+
 
 
 
